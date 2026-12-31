@@ -3,7 +3,7 @@
 <style>
 body{margin:0;background:radial-gradient(circle at 50% 20%,#31246b,#0d0b2a 70%) fixed;color:#f3f0ff;font:500 1.35rem/1.6 'Cormorant Garamond',serif;text-align:center;min-height:100vh}
 canvas{position:fixed;inset:0;z-index:-1}
-section{display:none;padding:8vh 24px 190px;max-width:520px;margin:auto}section.on{display:block}
+section{display:none;padding:8vh 24px 30px;max-width:520px;margin:auto}section.on{display:block;min-height:100vh}
 h1{font-size:2.3rem;font-weight:500;margin:.3em 0}
 button{font:inherit;color:#0d0b2a;background:#ffe9b0;border:0;border-radius:99px;padding:8px 30px;margin-top:22px;cursor:pointer}
 .star{background:none;color:#ffe9b0;font-size:5rem;animation:p 1.8s infinite alternate}@keyframes p{to{transform:scale(1.2);text-shadow:0 0 30px #ffe9b0}}
@@ -13,7 +13,7 @@ button{font:inherit;color:#0d0b2a;background:#ffe9b0;border:0;border-radius:99px
 svg{width:100%;max-width:340px;overflow:visible}svg text{fill:#ffe9b0;font-size:34px;cursor:pointer}svg line{stroke:#ffe9b0;stroke-width:1.5}
 img{width:100%;border-radius:14px;box-shadow:0 0 40px #8d6ce8}
 .ar{font:1.3rem/2.1 'Aref Ruqaa',serif;background:#ffffff12;border-radius:16px;padding:20px}
-#yt{position:fixed;bottom:8px;left:50%;margin-left:-100px;width:200px;height:113px;opacity:.85;border:0}
+#yt{display:block;margin:0 auto 16px;border:0;opacity:.85}
 @media(prefers-reduced-motion:reduce){.star{animation:none}}
 </style></head><body><canvas id="c"></canvas>
 <section class="on"><h1>Aya, I made you a sky</h1><button class="star" id="go" aria-label="Tap to begin">★</button><p>Tap to begin</p></section>
@@ -32,7 +32,7 @@ img{width:100%;border-radius:14px;box-shadow:0 0 40px #8d6ce8}
 <section><h1 id="end">Tap the empty star</h1><svg viewBox="0 0 300 260"></svg><p id="wish"></p></section>
 <div id="yt"></div>
 <script>
-const VIDEO='fO_Z9W1OEfs', START=210; // START = second where the music begins
+const VIDEO='fO_Z9W1OEfs', START=204; // START = second where the music begins
 let player,ready,wanted;
 function onYouTubeIframeAPIReady(){player=new YT.Player('yt',{videoId:VIDEO,width:200,height:113,playerVars:{start:START,playsinline:1},events:{onReady(){ready=1;if(wanted)player.playVideo()},onStateChange(e){if(e.data===0){player.seekTo(0);player.playVideo()}}}})}
 const S=[...document.querySelectorAll('section')];let n=0;
