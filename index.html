@@ -73,11 +73,14 @@ const el=(s,t,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg'
 const line=(s,a,b)=>el(s,'line',{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1]});
 const star=(s,i,c,f)=>{const t=el(s,'text',{x:P[i][0],y:P[i][1]+12,'text-anchor':'middle',tabindex:0,role:'button'});t.textContent=c;t.onclick=()=>{t.classList.add('hit');f()};t.onkeydown=e=>{if(e.key=='Enter')t.onclick()};return t};
 const [A,B]=document.querySelectorAll('svg:not(#days)');let seen=new Set();
-[1,2,3,4,5].forEach((p,i)=>star(A,p,'✦',()=>{mem.textContent=M[i];seen.add(i);for(let k=1;k<5;k++)if(seen.has(k-1)&&seen.has(k))line(A,k,k+1);if(seen.size==5)after.hidden=false}));
+[1,2,3,4,5].forEach((p,i)=>star(A,p,'✦',()=>{mem.textContent=M[i];seen.add(i);for(let k=1;k<5;k++)if(seen.has(k-1)&&seen.has(k))line(A,k,k+1);if(seen.size==5&&after.hidden){after.hidden=false;boom(A)}}));
 for(let k=1;k<5;k++)line(B,k,k+1);[1,2,3,4,5].forEach(i=>star(B,i,'✦'));
 const last=star(B,0,'☆',()=>{last.textContent='★';more.hidden=false;line(B,5,0);line(B,0,1);end.textContent='Happy 2027, Aya';wish.textContent="This one is for our first real photo. And one day, New Year's in our own home."});
 for(let i=0;i<30;i++){const t=i/30*2*Math.PI;el(heart,'text',{x:16*Math.sin(t)**3,y:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))+1,'text-anchor':'middle'}).textContent='★'}
 for(let i=0;i<28;i++){const s=document.body.appendChild(document.createElement('span'));s.className='tw';s.textContent='✦';s.style.cssText=`left:${Math.random()*96}vw;top:${Math.random()*96}vh;font-size:${8+Math.random()*9}px;animation-delay:${Math.random()*3}s`}
+function boom(el){const r=el.getBoundingClientRect();for(let i=0;i<60;i++){const s=document.body.appendChild(document.createElement('span')),a=Math.random()*2*Math.PI,d=60+Math.random()*180,col=['#ffe9b0','#d9c8ff','#fff','#ff9ecb'][i%4];
+ s.textContent=i%3?'✦':'★';s.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;font-size:${10+Math.random()*14}px;color:${col};text-shadow:0 0 10px ${col};pointer-events:none;z-index:5`;
+ s.animate([{transform:'translate(0,0) scale(.3)',opacity:1},{transform:`translate(${d*Math.cos(a)}px,${d*Math.sin(a)+40}px) scale(1.2) rotate(180deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.1,.7,.3,1)',fill:'forwards'}).onfinish=()=>s.remove()}}
 const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;x.fillStyle='#fff';
 for(let i=0;i<220;i++){x.globalAlpha=Math.random();x.fillRect(Math.random()*c.width,Math.random()*c.height,2,2)}
 </script><script src="https://www.youtube.com/iframe_api"></script></body></html>
