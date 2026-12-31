@@ -24,12 +24,18 @@ svg [role=button].hit{animation:b .7s ease-out forwards}
 #env .paper{top:14px;bottom:14px;left:18px;right:18px;background:#fff6dc;transition:transform .7s .4s;z-index:1}
 #env .seal{top:66px;left:106px;width:48px;height:48px;border-radius:50%;background:#ffe9b0;line-height:48px;font-size:1.8rem;z-index:4;transition:opacity .3s,transform .3s;box-shadow:0 0 18px #ffe9b0}
 #env.open .flap{transform:rotateX(180deg);z-index:0}#env.open .paper{transform:translateY(-70px)}#env.open .seal{opacity:0;transform:scale(2)}
+.m{position:fixed;left:0;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);box-shadow:0 0 8px #b99cff;z-index:-1;pointer-events:none;opacity:0;animation:r 5s linear infinite}
+.m::after{content:'✦';position:absolute;right:-7px;top:-11px;color:#fff;text-shadow:0 0 12px #ffe9b0}
+@keyframes r{0%{opacity:0;transform:translate(-160px,0) rotate(18deg)}4%{opacity:1}28%{opacity:1}34%,100%{opacity:0;transform:translate(110vw,36vw) rotate(18deg)}}
+@keyframes l{0%{opacity:0;transform:translate(110vw,0) rotate(162deg)}4%{opacity:1}28%{opacity:1}34%,100%{opacity:0;transform:translate(-160px,36vw) rotate(162deg)}}
+.tw{position:fixed;color:#ffe9b0;z-index:-1;pointer-events:none;animation:t 2s ease-in-out infinite alternate}@keyframes t{from{opacity:.1;transform:scale(.6)}to{opacity:1;transform:scale(1.3);text-shadow:0 0 12px #ffe9b0}}
+@media(prefers-reduced-motion:reduce){.m{display:none}.tw{animation:none}}
 svg line{stroke:#ffe9b0;stroke-width:1.5}
 img{width:100%;border-radius:14px;box-shadow:0 0 40px #8d6ce8}
 .ar{font:1.3rem/2.1 'Aref Ruqaa',serif;background:#ffffff12;border-radius:16px;padding:20px}
 #yt{display:block;margin:0 auto 16px;border:0;opacity:.85}
 @media(prefers-reduced-motion:reduce){.star{animation:none}}
-</style></head><body><canvas id="c"></canvas>
+</style></head><body><canvas id="c"></canvas><i class="m" style="top:8%"></i><i class="m" style="top:35%;animation:l 6s linear 1.6s infinite"></i><i class="m" style="top:62%;animation-duration:7s;animation-delay:3.2s"></i>
 <section class="on"><h1>Aya, I made you a sky</h1><button class="star" id="go" aria-label="Tap to begin">★</button><p>Tap to begin</p></section>
 <section class="l"><div class="moon"></div><h1>14 October 2026</h1><p>The night we first talked.</p><p>You were scared you were older than me.</p><p>Turns out I'm the older one... and somehow still your baby. ✨</p><button class="next">Keep going</button></section>
 <section><h1>78 days</h1><p>One star for every day, from our first words to tonight.</p><svg id="days" viewBox="-110 -90 220 180" aria-label="78 stars in a spiral galaxy"></svg><button class="next">Find our stars</button></section>
@@ -71,6 +77,7 @@ const [A,B]=document.querySelectorAll('svg:not(#days)');let seen=new Set();
 for(let k=1;k<5;k++)line(B,k,k+1);[1,2,3,4,5].forEach(i=>star(B,i,'✦'));
 const last=star(B,0,'☆',()=>{last.textContent='★';more.hidden=false;line(B,5,0);line(B,0,1);end.textContent='Happy 2027, Aya';wish.textContent="This one is for our first real photo. And one day, New Year's in our own home."});
 for(let i=0;i<30;i++){const t=i/30*2*Math.PI;el(heart,'text',{x:16*Math.sin(t)**3,y:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))+1,'text-anchor':'middle'}).textContent='★'}
+for(let i=0;i<28;i++){const s=document.body.appendChild(document.createElement('span'));s.className='tw';s.textContent='✦';s.style.cssText=`left:${Math.random()*96}vw;top:${Math.random()*96}vh;font-size:${8+Math.random()*9}px;animation-delay:${Math.random()*3}s`}
 const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;x.fillStyle='#fff';
 for(let i=0;i<220;i++){x.globalAlpha=Math.random();x.fillRect(Math.random()*c.width,Math.random()*c.height,2,2)}
 </script><script src="https://www.youtube.com/iframe_api"></script></body></html>
